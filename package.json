@@ -1,0 +1,25 @@
+{
+  "name": "student-depression-prediction-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Student Depression Prediction System",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mental-health",
+    "machine-learning-api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
