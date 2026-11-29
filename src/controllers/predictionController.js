@@ -94,13 +94,14 @@ export const predictDepression = async (req, res) => {
       Home_division: String(rawData.Home_division).trim()
     };
 
-    // ML service URL configured via environment variable
-    const mlServiceUrl = process.env.ML_SERVICE_URL || 'http://127.0.0.1:8000';
+    // ML service URL configured via environment variable (or Vercel service binding)
+    const rawMlServiceUrl = process.env.ML_SERVICE_URL || 'http://127.0.0.1:8000';
+    const targetUrl = new URL('/predict', rawMlServiceUrl).toString();
 
     // Forward request to Python FastAPI CatBoost service
     let mlResponse;
     try {
-      mlResponse = await fetch(`${mlServiceUrl}/predict`, {
+      mlResponse = await fetch(targetUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
