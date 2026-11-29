@@ -61,3 +61,32 @@ test('POST /api/predict - returns 400 when CGPA is out of bounds', async () => {
   const data = await res.json();
   assert.equal(data.success, false);
 });
+
+test('POST /api/predict - returns 200 with exact CatBoost prediction', async () => {
+  const sample = {
+    Gender: 'Female',
+    Age: 21,
+    Family_background: 'Middle class',
+    Relationship_status: 'Single',
+    Marital_status: 'Unmarried',
+    Living_style: 'Family',
+    Current_semester: 4,
+    CGPA: 3.45,
+    friend_circle: 'Yes',
+    Cost_without_study: 5000.0,
+    Home_division: 'Dhaka'
+  };
+
+  const res = await fetch(`${baseUrl}/api/predict`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(sample)
+  });
+
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.success, true);
+  assert.equal(data.prediction, 0);
+  assert.equal(data.result, 'No');
+  assert.equal(data.probability, 0.3749);
+});
