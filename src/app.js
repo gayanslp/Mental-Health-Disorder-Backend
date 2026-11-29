@@ -1,21 +1,28 @@
 import express from 'express';
+import cors from 'cors';
 import healthRoutes from './routes/healthRoutes.js';
+import predictionRoutes from './routes/predictionRoutes.js';
 
 const app = express();
 
-// Parse JSON request bodies
+// Middleware
+app.use(cors());
 app.use(express.json());
 
 // API Routes
 app.use('/api', healthRoutes);
+app.use('/api', predictionRoutes);
 
-// Root route
+// Root informative route
 app.get('/', (req, res) => {
   res.status(200).json({
     project: 'Student Depression Prediction System',
-    component: 'Express Backend API',
+    component: 'Express Backend API Gateway',
     status: 'active',
-    healthCheck: '/api/health'
+    endpoints: {
+      health: 'GET /api/health',
+      predict: 'POST /api/predict'
+    }
   });
 });
 
