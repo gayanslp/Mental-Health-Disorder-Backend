@@ -125,7 +125,7 @@ export const predictDepression = async (req, res) => {
       return res.status(503).json({
         success: false,
         error: 'ML service unavailable',
-        message: 'The Python FastAPI CatBoost service is offline or unreachable at ' + mlServiceUrl
+        message: 'The Python FastAPI CatBoost service is offline or unreachable at ' + targetUrl
       });
     }
 
